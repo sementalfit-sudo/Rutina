@@ -11,7 +11,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card2);z-index:10}
-.wrap{max-width:560px;margin:0 auto;padding:0 12px 40px}
+.wrap{max-width:560px;margin:0 auto;padding:0 12px 100px}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card2);border-bottom:2px solid var(--gold);margin:0 -12px 14px;padding:10px 12px 8px}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .logo{height:52px;width:auto;display:block}
@@ -63,6 +63,28 @@ summary{color:var(--gold);font-size:14px;min-height:32px;cursor:pointer}
 .btns button{flex:1;min-height:48px;border-radius:10px;border:1px solid var(--bd);background:var(--card2);color:var(--tx);font-weight:600}
 .btns .pri{background:var(--gold);border-color:var(--gold);color:var(--onGold);font-weight:800}
 .btns .del{color:var(--dn)}
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;min-width:60px;height:60px;padding:0 14px;border:0;border-radius:30px;background:var(--gold);color:var(--onGold);font-size:22px;font-weight:800;box-shadow:0 4px 16px rgba(0,0,0,.7)}
+.fab.run{font-size:18px;background:var(--gold2)}
+.tm{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tm[hidden]{display:none}
+.tx{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;min-width:48px;min-height:48px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font-size:20px}
+.tl{color:var(--gold);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:15px}
+.td{font-size:clamp(84px,30vw,170px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;color:var(--tx)}
+.tm.done .td{color:var(--gold2);animation:pulse .8s infinite alternate}
+@keyframes pulse{from{opacity:1}to{opacity:.35}}
+.tcfg{display:flex;align-items:center;gap:14px;color:var(--mu);font-size:13px;text-align:center}
+.tcfg button{min-width:92px;min-height:54px;border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:12px;font-size:18px;font-weight:700}
+.tcfg b{color:var(--tx);font-size:20px}
+.tgo{width:100%;max-width:340px;min-height:68px;border:0;border-radius:16px;background:var(--gold);color:var(--onGold);font-size:24px;font-weight:800}
+.trs{width:100%;max-width:340px;min-height:50px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font-size:16px}
+.th{color:var(--mu);font-size:12px;margin:0;text-align:center}
+.rut{display:flex;gap:8px;margin-top:12px}
+.rut button{flex:1;min-height:50px;border-radius:12px;font-weight:800;font-size:15px}
+.gsave{border:0;background:var(--gold);color:var(--onGold)}
+.gload{border:1px solid var(--gold);background:transparent;color:var(--gold)}
+.rutinfo{color:var(--mu);font-size:12px;text-align:center;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--gold);color:var(--onGold);padding:10px 18px;border-radius:20px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:70}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -71,6 +93,17 @@ summary{color:var(--gold);font-size:14px;min-height:32px;cursor:pointer}
   <main id="main"></main>
   <div class="foot"><button data-a="dayedit">✏️ Editar día</button><button data-a="backup">💾 Respaldo</button></div>
 </div>
+<div class="tm" id="tm" hidden>
+  <button class="tx" data-t="tclose" aria-label="Cerrar">✕</button>
+  <div class="tl" id="tlbl">Descanso</div>
+  <div class="td" id="tdig">1:30</div>
+  <div class="tcfg"><button data-t="tminus">− 30 s</button><div>Duración<br><b id="tdur">1:30</b></div><button data-t="tplus">+ 30 s</button></div>
+  <button class="tgo" id="tgo" data-t="tgo">▶ Empezar</button>
+  <button class="trs" data-t="treset">↺ Reiniciar</button>
+  <p class="th">Dejá la pantalla encendida para que suene la alarma.</p>
+</div>
+<button class="fab" id="fab" data-t="topen" aria-label="Cronómetro de descanso">⏱</button>
+<div class="toast" id="toast"></div>
 <script>
 var KEY = 'mi_rutina_v1';
 var S, open = {};
@@ -147,6 +180,9 @@ function render(){
     h += '</div>';
   });
   h += '<button class="addex" data-a="exadd">+ Agregar ejercicio</button>';
+  var sv = d.saved;
+  h += '<div class="rut"><button class="gsave" data-t="gsave">💾 Guardar rutina</button>' + (sv ? '<button class="gload" data-t="gload">↩ Cargar guardada</button>' : '') + '</div>' +
+       '<div class="rutinfo">' + (sv ? 'Rutina guardada el ' + sv.f + ' · no suma volumen' : 'Guardar la rutina no suma volumen. Para eso usá Registrar hoy en cada ejercicio.') + '</div>';
   document.getElementById('main').innerHTML = h;
 }
 
@@ -249,8 +285,108 @@ document.addEventListener('toggle', function(ev){
   var d = ev.target; if (d.tagName === 'DETAILS') open[d.getAttribute('data-d')] = d.open;
 }, true);
 
+/* ---------- Guardar rutina (no suma volumen) ---------- */
+function toast(m){ var t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(function(){ t.classList.remove('on'); }, 2200); }
+function copySets(a){ return a.map(function(s){ return { p: s.p, r: s.r }; }); }
+function nowTxt(){ var d = new Date(); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function guardarRutina(){
+  var d = day();
+  d.saved = { f: nowTxt(), ex: d.ex.map(function(e){ return { id: e.id, n: e.n, sets: copySets(e.sets) }; }) };
+  save(); render(); toast('✓ Rutina guardada');
+}
+function cargarRutina(){
+  var d = day(); if (!d.saved) return;
+  modal('Cargar rutina guardada',
+    '<p style="font-size:14px;color:var(--mu);margin:0">Las series de este día vuelven a como las guardaste el ' + esc(d.saved.f) + '. Tu historial y el volumen de hoy no se tocan.</p>', [
+    { t: 'Cargar', c: 'pri', f: function(){
+        d.saved.ex.forEach(function(x){
+          var e = d.ex.filter(function(y){ return y.id === x.id; })[0];
+          if (e) { e.n = x.n; e.sets = copySets(x.sets); }
+          else d.ex.push({ id: x.id, n: x.n, sets: copySets(x.sets), h: [] });
+        });
+        save(); render(); toast('Rutina cargada');
+      } },
+    { t: 'Cancelar' }
+  ]);
+}
+
+/* ---------- Cronómetro de descanso ---------- */
+var T = { st: 'idle', rem: 0, end: 0, iv: null, ctx: null, lock: null, al: null };
+function tdur(){ return S.timer || 90; }
+function mmss(s){ s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function tleft(){ return T.st === 'run' ? Math.max(0, (T.end - Date.now()) / 1000) : (T.st === 'idle' ? tdur() : T.rem); }
+function tshow(){
+  var left = tleft(), fab = document.getElementById('fab');
+  document.getElementById('tdig').textContent = mmss(left);
+  document.getElementById('tdur').textContent = mmss(tdur());
+  document.getElementById('tm').classList.toggle('done', T.st === 'done');
+  document.getElementById('tlbl').textContent = T.st === 'done' ? '¡Descanso terminado!' : 'Descanso';
+  document.getElementById('tgo').textContent = T.st === 'run' ? '⏸ Pausar' : T.st === 'pause' ? '▶ Seguir' : T.st === 'done' ? '↺ Otra vez' : '▶ Empezar';
+  fab.textContent = (T.st === 'run' || T.st === 'pause') ? mmss(left) : '⏱';
+  fab.classList.toggle('run', T.st === 'run' || T.st === 'pause');
+}
+function audio(){ try { if (!T.ctx) T.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (T.ctx.state === 'suspended') T.ctx.resume(); } catch (e) {} }
+function beep(f, t0, d){
+  try {
+    var c = T.ctx, o = c.createOscillator(), g = c.createGain(), t = c.currentTime + t0;
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.7, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + 0.05);
+  } catch (e) {}
+}
+function stopAlarm(){ if (T.al) { clearInterval(T.al); T.al = null; } }
+function alarm(){
+  stopAlarm(); audio();
+  var n = 0;
+  function ring(){
+    beep(880, 0, 0.25); beep(880, 0.35, 0.25); beep(1175, 0.7, 0.5);
+    try { if (navigator.vibrate) navigator.vibrate([250, 100, 250, 100, 500]); } catch (e) {}
+    n++; if (n >= 4) stopAlarm();
+  }
+  ring(); T.al = setInterval(ring, 1800);
+}
+function lockOn(){ try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){ T.lock = l; }).catch(function(){}); } catch (e) {} }
+function lockOff(){ try { if (T.lock) { T.lock.release(); T.lock = null; } } catch (e) {} }
+function topen(){ document.getElementById('tm').hidden = false; tshow(); }
+function tclose(){ stopAlarm(); document.getElementById('tm').hidden = true; if (T.st === 'done') T.st = 'idle'; tshow(); }
+function tfinish(){ T.st = 'done'; T.rem = 0; clearInterval(T.iv); T.iv = null; lockOff(); topen(); alarm(); }
+function ttick(){ if (T.st !== 'run') return; if (T.end - Date.now() <= 0) tfinish(); tshow(); }
+function tgo(){
+  stopAlarm(); audio();
+  if (T.st === 'run') { T.rem = tleft(); T.st = 'pause'; clearInterval(T.iv); T.iv = null; lockOff(); }
+  else {
+    if (T.st === 'idle' || T.st === 'done') T.rem = tdur();
+    T.end = Date.now() + T.rem * 1000; T.st = 'run';
+    clearInterval(T.iv); T.iv = setInterval(ttick, 250); lockOn();
+  }
+  tshow();
+}
+function treset(){ stopAlarm(); clearInterval(T.iv); T.iv = null; lockOff(); T.st = 'idle'; tshow(); }
+function tadj(dl){
+  stopAlarm();
+  S.timer = Math.min(1800, Math.max(30, tdur() + dl)); save();
+  if (T.st === 'done') T.st = 'idle';
+  else if (T.st === 'run') { T.end += dl * 1000; if (T.end - Date.now() < 1000) T.end = Date.now() + 1000; }
+  else if (T.st === 'pause') T.rem = Math.max(1, T.rem + dl);
+  tshow();
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-t]'); if (!b) return;
+  var a = b.getAttribute('data-t');
+  if (a === 'topen') topen();
+  else if (a === 'tclose') tclose();
+  else if (a === 'tgo') tgo();
+  else if (a === 'treset') treset();
+  else if (a === 'tminus') tadj(-30);
+  else if (a === 'tplus') tadj(30);
+  else if (a === 'gsave') guardarRutina();
+  else if (a === 'gload') cargarRutina();
+});
+document.addEventListener('visibilitychange', function(){ if (!document.hidden && T.st === 'run') { lockOn(); ttick(); } });
+
 S = load();
 render();
+tshow();
 </script>
 </body>
 </html>
