@@ -109,13 +109,20 @@ summary{color:var(--gold);font-size:14px;min-height:32px;cursor:pointer}
 .lv{margin:18px 0 2px}
 .lv b{color:var(--tx);font-size:15px;text-transform:uppercase;letter-spacing:.5px}
 .lv small{display:block;color:var(--mu);font-size:12px}
+.foot .gbtn{grid-column:1/-1;border-color:var(--gold);color:var(--gold);font-weight:700}
+.syncst{grid-column:1/-1;text-align:center;color:var(--mu);font-size:12px;min-height:16px}
+.aviso{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--goldbg);border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.aviso button{flex:none;min-height:40px;padding:0 12px;border:0;border-radius:8px;background:var(--gold);color:var(--onGold);font-weight:700}
+.aviso .ax{background:transparent;color:var(--mu);padding:0 6px}
+.btns.wrap2{flex-wrap:wrap}
+.btns.wrap2 button{flex:1 1 45%}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header><div class="brand"><img class="logo" alt="SE...MENTAL FIT" src="data:image/png;base64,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"><div><div class="bt">SE...MENTAL FIT</div><div class="bs">Mi rutina</div></div></div><div class="tabs utabs" id="utabs"></div><div class="tabs" id="tabs"></div></header>
   <main id="main"></main>
-  <div class="foot"><button data-t="rutinas">📋 Rutinas armadas</button><button data-a="dayedit">✏️ Editar día</button><button data-a="uedit">👤 Editar alumno</button><button data-a="backup">💾 Respaldo</button></div>
+  <div class="foot"><button data-t="rutinas">📋 Rutinas armadas</button><button data-a="dayedit">✏️ Editar día</button><button data-a="uedit">👤 Editar alumno</button><button data-a="backup">💾 Respaldo</button><button class="gbtn" data-t="nube">☁️ Copia automática en Google</button><div class="syncst" id="syncst"></div></div>
 </div>
 <div class="tm" id="tm" hidden>
   <button class="tx" data-t="tclose" aria-label="Cerrar">✕</button>
@@ -148,6 +155,13 @@ var PRESETS = [
     {"n":"Full Body","ex":[["Press inclinado con mancuernas",3,12],["Remo en máquina",3,12],["Hip thrust",3,12],["Zancadas",3,10],["Elevaciones laterales",3,15],["Abdominales",3,15]]},
     {"n":"Tren superior B","ex":[["Press de pecho en máquina",3,12],["Remo con polea",3,12],["Jalón al pecho",3,12],["Pájaros con mancuernas",3,15],["Curl martillo",2,12],["Extensión de tríceps con cuerda",2,12]]},
     {"n":"Tren inferior B","ex":[["Sentadilla goblet",3,12],["Prensa",3,12],["Curl femoral",3,12],["Hip thrust",3,12],["Abductores en máquina",3,15],["Gemelos sentado",3,15]]},
+  ] },
+  { id: "r9", corto: "R9", nivel: "Principiante", nombre: "Rutina 9 · Principiante Máquinas (lunes a viernes)", desc: "5 días por semana, de lunes a viernes", dias: [
+    {"n":"Lunes pecho y tríceps","ex":[["Press plano",3,12],["Peck deck",3,12],["Press inclinado",3,12],["Press militar en máquina",3,12],["Vuelos laterales",3,12],["Tríceps en polea con barra V",3,12]]},
+    {"n":"Martes espalda y bíceps","ex":[["Jalón al pecho en máquina",3,12],["Jalón dorsal abierto",3,12],["Remo Gironda",3,12],["Remo vertical",3,12],["Curl de bíceps Scott",3,12],["Curl en polea",3,12]]},
+    {"n":"Miércoles piernas y cuádriceps","ex":[["Sentadilla hack",3,12],["Sillón de isquiotibiales",3,12],["Extensión de cuádriceps",3,12],["Prensa",3,12],["Abductores",3,15],["Gemelos de pie en hack",3,15],["Gemelos sentado",3,15]]},
+    {"n":"Jueves torso","ex":[["Peck deck",3,12],["Press militar con mancuernas",3,12],["Jalón al pecho",3,12],["Curl martillo",3,12],["Extensión de tríceps sobre la cabeza",3,12]]},
+    {"n":"Viernes piernas y cuádriceps","ex":[["Abductores",3,15],["Sillón de isquiotibiales",3,12],["Extensión de cuádriceps",3,12],["Prensa",3,12],["Patada de burro",3,12],["Gemelos de pie",3,15],["Gemelos sentado",3,15]]},
   ] },
   { id: "r3", corto: "R3", nivel: "Intermedio", nombre: "Rutina 3 · Push Pull Legs", desc: "3 días por semana", dias: [
     {"n":"PUSH","ex":[["Press de banca",4,8],["Press inclinado con mancuernas",3,10],["Press militar",3,10],["Elevaciones laterales",3,15],["Fondos en paralelas",3,10],["Extensión de tríceps con cuerda",3,12]],"det":"Pecho, hombros y tríceps"},
@@ -228,7 +242,8 @@ function load(){
   try { var r = localStorage.getItem(KEY); if (r) { var o = JSON.parse(r); if (valido(o)) return migrate(o); } } catch (e) {}
   return seed();
 }
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function saveLocal(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function save(){ S.mod = Date.now(); saveLocal(); if (typeof syncSoon === 'function') syncSoon(); }
 function U(){ if (!(S.uAct >= 0 && S.uAct < S.users.length)) S.uAct = 0; return S.users[S.uAct]; }
 function day(){ var u = U(); if (!(u.act >= 0 && u.act < u.days.length)) u.act = 0; return u.days[u.act]; }
 function find(id){ return day().ex.filter(function(e){ return e.id === id; })[0]; }
@@ -243,7 +258,7 @@ function render(){
   ut += '<button class="tab add" data-a="uadd">+ Alumno</button>';
   document.getElementById('utabs').innerHTML = ut;
 
-  var d = day(), h = '';
+  var d = day(), h = avisoBk();
   var tot = 0, nreg = 0;
   U().days.forEach(function(dd){ dd.ex.forEach(function(e){ var l = e.h.length ? e.h[e.h.length - 1] : null; if (l && l.f === hoy()) { tot += vol(l.sets); nreg++; } }); });
   h += '<div class="tot"><span>Volumen de hoy · ' + esc(U().name) + '<br><small>' + (nreg ? nreg + (nreg === 1 ? ' ejercicio registrado' : ' ejercicios registrados') : 'Registrá un ejercicio para sumarlo') + '</small></span><b>' + kg(tot) + ' kg</b></div>';
@@ -373,17 +388,7 @@ document.addEventListener('click', function(ev){
     bt2.push({ t: 'Cancelar' });
     modal('Editar alumno', '<label>Nombre</label><input id="f_n" value="' + esc(u.name) + '"><p style="font-size:13px;color:var(--mu);margin:10px 0 0">Si borrás un alumno se pierde toda su rutina e historial.</p>', bt2);
   }
-  else if (a === 'backup') {
-    modal('Respaldo de tus datos',
-      '<p style="font-size:14px;color:var(--mu);margin:0 0 8px">Copiá este texto y guardalo (en notas o mail). Incluye a todos tus alumnos. Para restaurar en otro celular, pegalo acá y tocá Restaurar.</p><textarea id="f_b">' + esc(JSON.stringify(S)) + '</textarea>', [
-      { t: 'Copiar', keep: true, f: function(ov){ var t = ov.querySelector('#f_b'); t.select(); try { document.execCommand('copy'); } catch (x) {} try { navigator.clipboard.writeText(t.value); } catch (x) {} ov.querySelectorAll('.btns button')[0].textContent = '¡Copiado!'; return false; } },
-      { t: 'Restaurar', c: 'pri', f: function(ov){
-          try { var o = JSON.parse(val(ov, 'f_b')); if (!valido(o)) throw 0; S = migrate(o); S.uAct = 0; save(); render(); }
-          catch (x) { ov.querySelectorAll('.btns button')[1].textContent = 'Texto no válido'; return false; }
-        } },
-      { t: 'Cerrar' }
-    ]);
-  }
+  else if (a === 'backup') { abrirRespaldo(); }
 });
 
 document.addEventListener('change', function(ev){
@@ -455,6 +460,156 @@ function adoptar(id){
   });
   u.act = u.days.length - P.dias.length;
   save(); render(); toast('✓ Rutina adoptada');
+}
+
+/* ---------- Respaldo y copia en Google ---------- */
+var BK = 'mi_rutina_bk', SY = 'mi_rutina_sync';
+function lsGet(k, d){ try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
+function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+var bk = lsGet(BK, null) || { first: Date.now(), last: 0 };
+lsSet(BK, bk);
+function marcarBk(){ bk.last = Date.now(); lsSet(BK, bk); }
+var sync = lsGet(SY, null);
+var syncTimer = null, syncBusy = false, syncBloq = false, ocultaAviso = false;
+
+function p2(n){ return String(n).padStart(2, '0'); }
+function hora(ts){ var d = new Date(ts); return p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+function fechaHora(ts){ var d = new Date(ts); return p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + ' ' + hora(ts); }
+function msg(ov, t){ var m = ov.querySelector('#f_msg'); if (m) m.textContent = t; }
+function setSync(t){ var el = document.getElementById('syncst'); if (el) el.textContent = t; }
+function sinDatos(o){ return o.users.every(function(u){ return u.days.every(function(d){ return !d.ex.length; }); }); }
+function tieneHistorial(){ return S.users.some(function(u){ return u.days.some(function(d){ return d.ex.some(function(e){ return e.h.length; }); }); }); }
+
+function avisoBk(){
+  if (sync || ocultaAviso || !tieneHistorial()) return '';
+  var dias = Math.floor((Date.now() - (bk.last || bk.first)) / 86400000);
+  if (dias < 7) return '';
+  return '<div class="aviso"><span>💾 ' + (bk.last ? 'Hace ' + dias + ' días que no hacés un respaldo.' : 'Todavía no hiciste ningún respaldo.') + '</span><span style="display:flex;gap:4px"><button data-t="bkabrir">Respaldar</button><button class="ax" data-t="bkoculta" aria-label="Ocultar">✕</button></span></div>';
+}
+
+/* --- respaldo manual --- */
+function abrirRespaldo(){
+  var ov = modal('Respaldo de tus datos',
+    '<p class="pp">Guardá una copia por si cambiás de celular o se borran los datos. Incluye a todos tus alumnos.</p>' +
+    '<textarea id="f_b">' + esc(JSON.stringify(S)) + '</textarea>' +
+    '<label>¿Tenés un archivo de respaldo? Elegilo acá:</label><input type="file" id="f_file" accept=".json,application/json,text/plain">' +
+    '<p class="pp" id="f_msg" style="margin-top:8px"></p>', [
+    { t: '📤 Compartir', c: 'pri', keep: true, f: function(o){ compartirBk(o); return false; } },
+    { t: 'Copiar', keep: true, f: function(o){
+        var t = o.querySelector('#f_b'); t.select();
+        try { document.execCommand('copy'); } catch (x) {}
+        try { navigator.clipboard.writeText(t.value); } catch (x) {}
+        marcarBk(); msg(o, '✓ Copiado. Pegalo en tus notas o en un mail.'); return false; } },
+    { t: 'Restaurar', keep: true, f: function(o){
+        if (!confirmTap(o, 2)) { msg(o, 'Esto reemplaza TODOS los datos de este celular. Tocá de nuevo para confirmar.'); return false; }
+        try { var x = JSON.parse(o.querySelector('#f_b').value); if (!valido(x)) throw 0; S = migrate(x); S.uAct = 0; save(); render(); o.remove(); toast('✓ Datos restaurados'); }
+        catch (e) { msg(o, 'El texto no es un respaldo válido.'); var bt = o.querySelectorAll('.btns button')[2]; bt.textContent = 'Restaurar'; bt.removeAttribute('data-s'); }
+        return false; } },
+    { t: 'Cerrar' }
+  ]);
+  ov.querySelector('.btns').classList.add('wrap2');
+  ov.querySelector('#f_file').addEventListener('change', function(ev){
+    var f = ev.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function(){ ov.querySelector('#f_b').value = String(r.result); msg(ov, 'Archivo cargado. Tocá Restaurar para usarlo.'); };
+    r.readAsText(f);
+  });
+}
+function compartirBk(ov){
+  var txt = ov.querySelector('#f_b').value, fn = 'respaldo-semental-fit-' + hoy() + '.json';
+  function comoTexto(){
+    if (navigator.share) { navigator.share({ title: 'Respaldo SE...MENTAL FIT', text: txt }).then(function(){ marcarBk(); msg(ov, '✓ Respaldo compartido'); }).catch(function(){}); }
+    else msg(ov, 'Tu celular no permite compartir desde acá. Usá Copiar y pegalo en tus notas.');
+  }
+  try {
+    var f = new File([txt], fn, { type: 'application/json' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) {
+      navigator.share({ files: [f], title: 'Respaldo SE...MENTAL FIT' })
+        .then(function(){ marcarBk(); msg(ov, '✓ Respaldo compartido'); })
+        .catch(function(e){ if (e && e.name === 'AbortError') return; comoTexto(); });
+      return;
+    }
+  } catch (e) {}
+  comoTexto();
+}
+
+/* --- copia automática en Google (Apps Script + Drive) --- */
+function leerNube(){
+  return fetch(sync.url + (sync.url.indexOf('?') < 0 ? '?' : '&') + 'accion=leer&clave=' + encodeURIComponent(sync.clave)).then(function(r){ return r.json(); });
+}
+function subir(){
+  if (!sync || !sync.url || syncBloq) return Promise.resolve();
+  if (syncBusy) { syncSoon(); return Promise.resolve(); }
+  syncBusy = true; setSync('☁️ Guardando en Google…');
+  return fetch(sync.url, { method: 'POST', body: JSON.stringify({ clave: sync.clave, data: S }) })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (!j || !j.ok) throw new Error('rechazado');
+      sync.last = j.ts; sync.pend = false; lsSet(SY, sync); marcarBk();
+      setSync('✓ Guardado en Google a las ' + hora(j.ts));
+    })
+    .catch(function(){ if (sync) { sync.pend = true; lsSet(SY, sync); } setSync('⚠ No se pudo guardar en Google. Se reintenta solo.'); })
+    .then(function(){ syncBusy = false; });
+}
+function syncSoon(){
+  if (!sync || !sync.url) return;
+  sync.pend = true; lsSet(SY, sync);
+  if (syncBloq) return;
+  clearTimeout(syncTimer); syncTimer = setTimeout(subir, 3000);
+}
+window.addEventListener('online', function(){ if (sync && sync.pend) subir(); });
+
+function usarNube(j){
+  S = migrate(j.data); S.uAct = 0;
+  sync.last = j.ts; sync.pend = false; lsSet(SY, sync);
+  saveLocal(); syncBloq = false; marcarBk(); render();
+  setSync('✓ Datos cargados desde Google (' + fechaHora(j.ts) + ')'); toast('✓ Datos cargados desde Google');
+}
+function decidirNube(j, titulo, aviso){
+  syncBloq = true; setSync('⏸ Esperando tu decisión sobre los datos de Google');
+  var ov = modal(titulo,
+    '<p class="pp">Copia guardada el ' + fechaHora(j.ts) + '. ' + (aviso || '') + '</p>' +
+    '<p class="pp"><b>Cargar los de Google</b> reemplaza los datos de este celular.<br><b>Seguir con este celular</b> reemplaza los de Google.</p>', [
+    { t: 'Cargar los de Google', c: 'pri', f: function(){ usarNube(j); } },
+    { t: 'Seguir con este celular', f: function(){ sync.last = j.ts; lsSet(SY, sync); syncBloq = false; subir(); } }
+  ]);
+  ov.addEventListener('click', function(e){ if (e.target === ov) e.stopImmediatePropagation(); }, true);
+}
+function abrirNube(){
+  modal('☁️ Copia automática en Google',
+    '<p class="pp">Cada cambio se guarda solo en un archivo de tu Google Drive. Si cambiás de celular, conectás de nuevo y recuperás todo. Hace falta crear antes el script de Google (te lo explico aparte).</p>' +
+    '<label>URL del script (termina en /exec)</label><input id="g_url" value="' + esc(sync ? sync.url : '') + '" placeholder="https://script.google.com/macros/s/.../exec">' +
+    '<label>Clave (la misma que pusiste en el script)</label><input id="g_key" value="' + esc(sync ? sync.clave : '') + '" placeholder="tu clave">' +
+    '<p class="pp" id="f_msg" style="margin-top:8px">' + (sync ? 'Estado: conectada.' : 'Estado: sin configurar.') + '</p>', [
+    { t: 'Conectar', c: 'pri', keep: true, f: function(ov){
+        var url = val(ov, 'g_url').trim(), clave = val(ov, 'g_key').trim();
+        if (!/^https:\/\/script\.google\.com\//.test(url) || !clave) { msg(ov, 'Revisá la URL (empieza con https://script.google.com/) y escribí la clave.'); return false; }
+        var prev = sync; sync = { url: url, clave: clave, last: 0 }; msg(ov, 'Probando conexión…');
+        leerNube().then(function(j){
+          if (!j || !j.ok) { sync = prev; msg(ov, j && j.error === 'clave' ? 'La clave no coincide con la del script.' : 'El script respondió con un error.'); return; }
+          lsSet(SY, sync); ov.remove();
+          if (j.vacio) { syncBloq = false; subir().then(function(){ toast('✓ Google conectado'); }); }
+          else if (sinDatos(S)) usarNube(j);
+          else decidirNube(j, 'Ya hay datos en tu Google');
+        }).catch(function(){ sync = prev; msg(ov, 'No se pudo conectar. Revisá la URL. Si estás en el link de Claude, esta función solo anda en tu página propia (GitHub/Netlify).'); });
+        return false; } },
+    { t: 'Desconectar', c: 'del', keep: true, f: function(ov){
+        if (!sync) return false;
+        sync = null; try { localStorage.removeItem(SY); } catch (e) {}
+        setSync('Copia en Google: sin configurar'); ov.remove(); toast('Google desconectado'); return false; } },
+    { t: 'Cerrar' }
+  ]);
+}
+function inicioNube(){
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  if (!sync || !sync.url) { setSync('Copia en Google: sin configurar'); return; }
+  setSync('☁️ Conectando con Google…');
+  leerNube().then(function(j){
+    if (!j || !j.ok) { setSync('⚠ Google: ' + (j && j.error === 'clave' ? 'la clave no coincide' : 'error del script')); return; }
+    if (j.vacio) { subir(); return; }
+    if (j.ts > (sync.last || 0)) decidirNube(j, 'Hay datos más nuevos en Google', 'Seguramente los guardaste desde otro celular.');
+    else { setSync('✓ Al día con Google'); if (sync.pend) subir(); }
+  }).catch(function(){ setSync('⚠ Sin conexión con Google'); });
 }
 
 /* ---------- Cronómetro de descanso ---------- */
@@ -529,6 +684,9 @@ document.addEventListener('click', function(ev){
   else if (a === 'gsave') guardarRutina();
   else if (a === 'gload') cargarRutina();
   else if (a === 'rutinas') verRutinas();
+  else if (a === 'nube') abrirNube();
+  else if (a === 'bkabrir') abrirRespaldo();
+  else if (a === 'bkoculta') { ocultaAviso = true; render(); }
   else if (a === 'adopt') { adoptar(b.getAttribute('data-p')); var ov = b.closest('.ov'); if (ov) ov.remove(); }
 });
 document.addEventListener('visibilitychange', function(){ if (!document.hidden && T.st === 'run') { lockOn(); ttick(); } });
@@ -536,6 +694,7 @@ document.addEventListener('visibilitychange', function(){ if (!document.hidden &
 S = load();
 render();
 tshow();
+inicioNube();
 </script>
 </body>
 </html>
