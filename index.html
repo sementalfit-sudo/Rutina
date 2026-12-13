@@ -131,6 +131,13 @@ summary{color:var(--gold);font-size:14px;min-height:32px;cursor:pointer}
 .cafewrap{grid-column:1/-1;text-align:center}
 .cafe{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:12px;background:var(--gold);color:var(--onGold);font-weight:800;font-size:16px;text-decoration:none}
 .cafewrap small{display:block;color:var(--mu);font-size:12px;margin-top:6px}
+.totacc{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:48px;margin:-4px 0 12px;padding:0 14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font-size:14px;text-align:left}
+.totacc b{color:var(--gold2);font-size:17px}
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stg div{background:var(--card2);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+.stg small{display:block;color:var(--mu);font-size:12px}
+.stg b{font-size:19px;color:var(--gold2)}
+.foto img{width:100%;max-height:60vh;object-fit:contain;border-radius:10px;background:var(--card2);display:block}
 </style>
 </head>
 <body>
@@ -299,6 +306,8 @@ function render(){
   var tot = 0, nreg = 0;
   U().days.forEach(function(dd){ dd.ex.forEach(function(e){ var l = e.h.length ? e.h[e.h.length - 1] : null; if (l && l.f === hoy()) { tot += vol(l.sets); nreg++; } }); });
   h += '<div class="tot"><span>Volumen de hoy · ' + esc(U().name) + '<br><small>' + (nreg ? nreg + (nreg === 1 ? ' ejercicio registrado' : ' ejercicios registrados') : 'Registrá un ejercicio para sumarlo') + '</small></span><b>' + kg(tot) + ' kg</b></div>';
+  var st = statsU(U());
+  h += '<button class="totacc" data-t="stats"><span>📊 Acumulado total · ' + st.nd + (st.nd === 1 ? ' día' : ' días') + ' entrenados</span><b>' + kg(st.tot) + ' kg</b></button>';
   if (d.base) h += '<div class="base">📋 Basada en ' + esc(d.base) + '</div>';
   if (!d.ex.length) h += '<div class="vacio"><p>Esta rutina está vacía. Agregá ejercicios a mano o adoptá una rutina armada.</p><button data-t="rutinas">📋 Adoptar rutina armada</button></div>';
   d.ex.forEach(function(e){
@@ -306,7 +315,7 @@ function render(){
     var hoyReg = last && last.f === hoy();
     h += '<div class="card" data-id="' + e.id + '">' +
       '<div class="top"><div><div class="nm">' + esc(e.n) + '</div><div class="meta">' + e.sets.length + (e.sets.length === 1 ? ' serie' : ' series') + (e.nota ? ' · ' + esc(e.nota) : '') + '</div></div>' +
-      '<button class="ib" data-a="edit" aria-label="Editar">✏️</button></div>';
+      '<div style="display:flex;gap:6px">' + (imgDe(e.n) ? '<button class="ib" data-a="foto" aria-label="Ver foto del ejercicio">📷</button>' : '') + '<button class="ib" data-a="edit" aria-label="Editar">✏️</button></div></div>';
     e.sets.forEach(function(s, k){
       h += '<div class="set"><span class="n">' + (k + 1) + '</span>' +
         '<input inputmode="decimal" value="' + s.p + '" data-a="sp" data-k="' + k + '" aria-label="Peso serie ' + (k + 1) + '"><span class="u">kg</span>' +
@@ -373,16 +382,18 @@ document.addEventListener('click', function(ev){
     var ins = c ? c.querySelectorAll('.set input[data-a="sp"]') : [];
     if (ins.length) { ins[ins.length - 1].focus(); ins[ins.length - 1].select(); }
   }
+  else if (a === 'foto' && e) { verFoto(e.n, imgDe(e.n)); }
   else if (a === 'sdel' && e) { e.sets.splice(+b.getAttribute('data-k'), 1); save(); render(); }
   else if (a === 'reg' && e) {
     if (!e.sets.length) return;
     var r = { f: hoy(), sets: e.sets.map(function(s){ return { p: s.p, r: s.r }; }) };
     if (e.h.length && e.h[e.h.length - 1].f === r.f) e.h[e.h.length - 1] = r; else e.h.push(r);
+    asegurarReg(U()); U().reg[r.f + '|' + e.id] = { v: vol(r.sets), n: e.n };
     save(); render();
   }
   else if (a === 'edit' && e) {
-    modal('Editar ejercicio', '<label>Nombre del ejercicio</label><input id="f_n" value="' + esc(e.n) + '">', [
-      { t: 'Guardar', c: 'pri', f: function(ov){ var n = val(ov, 'f_n').trim(); if (!n) return false; e.n = n; save(); render(); } },
+    modal('Editar ejercicio', '<label>Nombre del ejercicio</label><input id="f_n" value="' + esc(e.n) + '"><label>Foto del ejercicio (link de la imagen)</label><input id="f_img" inputmode="url" value="' + esc(imgDe(e.n)) + '" placeholder="https://... o nombre-de-archivo.jpg"><p class="pp" id="f_msg" style="margin-top:6px">La foto se usa para todos los alumnos que tengan este ejercicio. Para quitarla, dejá el campo vacío.</p>', [
+      { t: 'Guardar', c: 'pri', f: function(ov){ var n = val(ov, 'f_n').trim(); if (!n) return false; var u = val(ov, 'f_img').trim(); if (u && !urlOk(u)) { msg(ov, 'El link tiene que empezar con https:// o ser el nombre de un archivo de imagen (.jpg, .png, .gif, .webp).'); return false; } e.n = n; setImg(n, u); save(); render(); } },
       { t: 'Borrar', c: 'del', keep: true, f: function(ov){
           if (!confirmTap(ov, 1)) return false;
           var d = day(); d.ex = d.ex.filter(function(x){ return x.id !== e.id; }); save(); render(); ov.remove();
@@ -500,6 +511,55 @@ function adoptar(id){
   });
   u.act = u.days.length - P.dias.length;
   save(); render(); toast('✓ Rutina adoptada');
+}
+
+/* ---------- Registro general (acumulado) ---------- */
+function asegurarReg(u){
+  if (u.reg) return;
+  u.reg = {};
+  u.days.forEach(function(d){ d.ex.forEach(function(e){ e.h.forEach(function(x){ u.reg[x.f + '|' + e.id] = { v: vol(x.sets), n: e.n }; }); }); });
+}
+function fechaMenos(n){ var d = new Date(); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+function fmtL(f){ var q = f.split('-'); return q[2] + '/' + q[1] + '/' + q[0].slice(2); }
+function statsU(u){
+  asegurarReg(u);
+  var tot = 0, dias = {};
+  Object.keys(u.reg).forEach(function(k){
+    var f = k.split('|')[0], v = Number(u.reg[k].v) || 0; tot += v;
+    var o = dias[f] || (dias[f] = { v: 0, n: 0 }); o.v += v; o.n++;
+  });
+  var mes = hoy().slice(0, 7), d7 = fechaMenos(6), s7 = 0, sm = 0;
+  Object.keys(dias).forEach(function(f){ if (f.slice(0, 7) === mes) sm += dias[f].v; if (f >= d7) s7 += dias[f].v; });
+  return { tot: tot, dias: dias, nd: Object.keys(dias).length, s7: s7, sm: sm };
+}
+function abrirStats(){
+  var u = U(), st = statsU(u), todos = 0;
+  S.users.forEach(function(x){ todos += statsU(x).tot; });
+  var fs = Object.keys(st.dias).sort().reverse().slice(0, 60);
+  var h = '<div class="stg"><div><small>Acumulado total</small><b>' + kg(st.tot) + ' kg</b></div><div><small>Este mes</small><b>' + kg(st.sm) + ' kg</b></div>' +
+    '<div><small>Últimos 7 días</small><b>' + kg(st.s7) + ' kg</b></div><div><small>Días entrenados</small><b>' + st.nd + '</b></div></div>' +
+    '<p class="pp" style="margin-top:10px">Todos tus alumnos juntos: <b>' + kg(todos) + ' kg</b></p>';
+  h += fs.length
+    ? '<div class="lv"><b>Por día</b><small>Los últimos ' + fs.length + ' días con registro</small></div>' + fs.map(function(f){
+        var d = st.dias[f];
+        return '<div class="h"><div class="h1"><span>' + fmtL(f) + '</span><span><b>' + kg(d.v) + ' kg</b></span></div><div class="hs">' + d.n + (d.n === 1 ? ' ejercicio registrado' : ' ejercicios registrados') + '</div></div>';
+      }).join('')
+    : '<div class="empty">Todavía no hay registros. Tocá Registrar hoy en un ejercicio.</div>';
+  modal('📊 Registro general · ' + esc(u.name), h, [{ t: 'Cerrar' }]);
+}
+
+/* ---------- Fotos de ejercicios (por nombre, para todos los alumnos) ---------- */
+function kimg(n){ return nrm(n).replace(/\s+/g, ' ').trim(); }
+function imgDe(n){ return (S.imgs && S.imgs[kimg(n)]) || ''; }
+function setImg(n, url){ S.imgs = S.imgs || {}; if (url) S.imgs[kimg(n)] = url; else delete S.imgs[kimg(n)]; }
+function urlOk(u){ return /^https?:\/\/\S+$/i.test(u) || /^[\w\-./%]+\.(jpe?g|png|gif|webp|svg)$/i.test(u); }
+function verFoto(nombre, url){
+  var ov = modal('📷 ' + esc(nombre), '<div class="foto"><img alt="' + esc(nombre) + '" src="' + esc(url) + '"><p class="pp" id="f_msg" style="margin-top:8px"></p></div>', [
+    { t: 'Abrir en el navegador', keep: true, f: function(){ try { window.open(url, '_blank'); } catch (x) {} return false; } },
+    { t: 'Cerrar' }
+  ]);
+  var im = ov.querySelector('img');
+  im.onerror = function(){ im.style.display = 'none'; msg(ov, 'No se pudo cargar la imagen. Revisá que el link sea directo a la foto (que termine en .jpg, .png, .gif o .webp) y que tengas internet.'); };
 }
 
 /* ---------- Alumnos (lista, buscador y flechas) ---------- */
@@ -855,6 +915,7 @@ document.addEventListener('click', function(ev){
   else if (a === 'gsave') guardarRutina();
   else if (a === 'gload') cargarRutina();
   else if (a === 'rutinas') verRutinas();
+  else if (a === 'stats') abrirStats();
   else if (a === 'nube') abrirNube();
   else if (a === 'gsync') iniciarSync();
   else if (a === 'goculta') { ocultaG = true; pintarBannerG(); }
